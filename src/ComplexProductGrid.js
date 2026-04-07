@@ -1,13 +1,12 @@
 import React from "react";
 
-// 模拟一个渲染开销巨大的组件
+/**
+ * 商品网格：列表区域故意做较重的工作，便于在真实输入场景下观察主线程与渲染成本。
+ */
 const ComplexProductGrid = ({ products }) => {
-  console.log("渲染 ComplexProductGrid...");
-
-  // 故意增加计算压力：阻塞主线程
   const startTime = performance.now();
   while (performance.now() - startTime < 100) {
-    // 模拟耗时操作 (100ms 阻塞)
+    // busy wait
   }
 
   return (
